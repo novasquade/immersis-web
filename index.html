@@ -8,15 +8,15 @@
   <meta property="og:title" content="IMMERSIS — Solutions digitales pour l'industrie" />
   <meta property="og:description" content="Nettoyage vérifié, contrôle qualité par vision par ordinateur et auto-maintenance guidée selon le niveau de l'opérateur." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/lunette-model.png" />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <meta property="og:image" content="lunette-model.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
 
   <!-- Polices de la charte §3.3 : Orbitron, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
 
   <!-- Données structurées SEO (sans prix ni specs non confirmées §9.4) -->
   <script type="application/ld+json">
@@ -58,7 +58,7 @@
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
       <a href="#hero" class="brand" aria-label="IMMERSIS — Retour en haut">
-        <img src="assets/logo.png" alt="Logo IMMERSIS" class="brand__logo" width="42" height="42" />
+        <img src="logo.png" alt="Logo IMMERSIS" class="brand__logo" width="42" height="42" />
         <span class="brand__text">
           <span class="brand__name">IMMERSIS</span>
           <span class="brand__sub">Solutions digitales pour l'industrie</span>
@@ -135,7 +135,7 @@
 
         <div class="hero__stage" aria-describedby="hero3dDesc">
           <span id="hero3dDesc" class="sr-only">Modèle 3D interactif des lunettes de réalité mixte IMMERSIS flottant avec un hologramme d'usine visible dans la visière.</span>
-          <img src="assets/lunette-model.png" alt="Concept des lunettes panoramiques IMMERSIS" class="stage-poster" id="heroPoster" />
+          <img src="lunette-model.png" alt="Concept des lunettes panoramiques IMMERSIS" class="stage-poster" id="heroPoster" />
           <div class="stage-canvas-host" id="heroCanvasHost"></div>
           <div class="stage-hud-chip stage-hud-chip--tl">
             <span class="pulse-dot"></span>
@@ -181,7 +181,7 @@
 
           <div class="anatomy-stage" aria-describedby="anatomyDesc">
             <span id="anatomyDesc" class="sr-only">Vue éclatée interactive des 9 composants des lunettes IMMERSIS : visière panoramique, capteurs de vision, signature LED, monture graphite, micro-écrans HUD, système optique, calcul embarqué, branches latérales et bandeau arrière réglable.</span>
-            <img src="assets/eclated-view.png" alt="Vue éclatée de référence des lunettes IMMERSIS" class="stage-poster" id="anatomyPoster" />
+            <img src="eclated-view.png" alt="Vue éclatée de référence des lunettes IMMERSIS" class="stage-poster" id="anatomyPoster" />
             <div class="stage-canvas-host" id="anatomyCanvasHost"></div>
             <svg class="anatomy-svg-overlay" id="anatomySvg" aria-hidden="true"></svg>
             <div class="anatomy-labels-layer" id="anatomyLabels"></div>
@@ -239,7 +239,7 @@
 
         <div class="explorer-stage" id="explorerStage" aria-describedby="explorer3dDesc">
           <span id="explorer3dDesc" class="sr-only">Visionneuse 3D interactive des lunettes IMMERSIS avec 7 hotspots accessibles au clavier.</span>
-          <img src="assets/lunette-model.png" alt="Modèle des lunettes IMMERSIS" class="stage-poster" id="explorerPoster" />
+          <img src="lunette-model.png" alt="Modèle des lunettes IMMERSIS" class="stage-poster" id="explorerPoster" />
           <div class="stage-canvas-host" id="explorerCanvasHost"></div>
           <div class="hotspots-layer" id="hotspotsLayer"></div>
 
@@ -716,7 +716,7 @@
               </p>
             </div>
             <div class="demo-mini-stage" aria-hidden="true">
-              <img src="assets/lunette-model.png" alt="" class="stage-poster" id="demoMiniPoster" />
+              <img src="lunette-model.png" alt="" class="stage-poster" id="demoMiniPoster" />
               <div class="stage-canvas-host" id="demoMiniHost"></div>
             </div>
             <div style="font-size:0.82rem;color:var(--c-text-muted);display:flex;flex-direction:column;gap:6px;">
@@ -736,7 +736,7 @@
       <div class="footer__grid">
         <div>
           <a href="#hero" class="brand">
-            <img src="assets/logo.png" alt="Logo IMMERSIS" class="brand__logo" width="40" height="40" />
+            <img src="logo.png" alt="Logo IMMERSIS" class="brand__logo" width="40" height="40" />
             <span class="brand__text">
               <span class="brand__name">IMMERSIS</span>
               <span class="brand__sub">Solutions digitales pour l'industrie</span>
@@ -789,6 +789,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
