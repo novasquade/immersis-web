@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMMERSIS — Casque de réalité mixte pour la qualité et la maintenance industrielle</title>
+  <meta name="description" content="Découvrez IMMERSIS, des lunettes de réalité mixte associant vision par ordinateur et jumeau numérique pour le contrôle qualité, le nettoyage vérifié et l'assistance à la maintenance industrielle." />
+  <meta property="og:title" content="IMMERSIS — Solutions digitales pour l'industrie" />
+  <meta property="og:description" content="Nettoyage vérifié, contrôle qualité par vision par ordinateur et auto-maintenance guidée selon le niveau de l'opérateur." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/lunette-model.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+
+  <!-- Polices de la charte §3.3 : Orbitron, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Données structurées SEO (sans prix ni specs non confirmées §9.4) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "IMMERSIS",
+        "description": "Solutions digitales pour l'industrie : lunettes de réalité mixte, vision par ordinateur et jumeau numérique adaptatif."
+      },
+      {
+        "@type": "Product",
+        "name": "IMMERSIS Vision & IMMERSIS Twin",
+        "brand": { "@type": "Brand", "name": "IMMERSIS" },
+        "description": "Lunettes intelligentes pour le nettoyage vérifié, le contrôle qualité visuel et l'auto-maintenance industrielle guidée selon le niveau de compétence."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Import Map Three.js r169 (ES Modules natifs, aucun build requis pour VS Code) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="bg-tech-grid">
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <!-- Barre de progression de lecture -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation fixe Glassmorphism -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#hero" class="brand" aria-label="IMMERSIS — Retour en haut">
+        <img src="assets/logo.png" alt="Logo IMMERSIS" class="brand__logo" width="42" height="42" />
+        <span class="brand__text">
+          <span class="brand__name">IMMERSIS</span>
+          <span class="brand__sub">Solutions digitales pour l'industrie</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul class="nav-links">
+          <li><a href="#anatomie">Produit</a></li>
+          <li><a href="#explorer">Explorer 3D</a></li>
+          <li><a href="#usages">Usages</a></li>
+          <li><a href="#offres">Offres</a></li>
+          <li><a href="#secteurs">Secteurs</a></li>
+          <li><a href="#deploiement">Déploiement</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="#demo" class="btn btn--primary btn--sm navbar__cta">Demander une démo</a>
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <i data-lucide="menu" width="22" height="22"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile plein écran -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu de navigation">
+    <button type="button" class="mobile-menu__close" id="mobileMenuClose" aria-label="Fermer le menu">
+      <i data-lucide="x" width="22" height="22"></i>
+    </button>
+    <a href="#anatomie">Produit</a>
+    <a href="#explorer">Explorer 3D</a>
+    <a href="#usages">Usages</a>
+    <a href="#offres">Offres</a>
+    <a href="#secteurs">Secteurs</a>
+    <a href="#deploiement">Déploiement</a>
+    <a href="#faq">FAQ</a>
+    <a href="#demo" class="btn btn--primary">Demander une démo</a>
+  </div>
+
+  <!-- Notice utile si ouvert en file:// sans Live Server -->
+  <div class="file-protocol-notice" id="fileProtocolNotice" role="status">
+    <span>Pour activer la 3D interactive dans VS Code, cliquez sur <strong>Go Live</strong> (Live Server) ou double-cliquez sur <strong>lancer-site.bat</strong>.</span>
+  </div>
+
+  <main id="main-content">
+    <!-- ==================== S1 — HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero__halo" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="overline">Lunettes VR · Vision par ordinateur · Jumeau numérique</span>
+          <h1>Voir chaque défaut.<br /><span class="text-gradient">Réparer chaque panne.</span></h1>
+          <p class="hero__lead">
+            IMMERSIS équipe vos opérateurs de lunettes intelligentes qui vérifient le nettoyage, contrôlent la qualité et les guident pas à pas dans la maintenance, selon leur niveau de compétence.
+          </p>
+          <div class="hero__actions">
+            <a href="#demo" class="btn btn--primary">
+              <span>Demander une démo</span>
+              <i data-lucide="arrow-right" width="18" height="18"></i>
+            </a>
+            <a href="#anatomie" class="btn btn--secondary">
+              <span>Découvrir les lunettes</span>
+              <i data-lucide="arrow-down" width="18" height="18"></i>
+            </a>
+          </div>
+          <div class="hero__trust">
+            <span class="hero__trust-item"><span class="hero__trust-dot"></span> Sans chantier MES/SCADA lourd</span>
+            <span class="hero__trust-item"><span class="hero__trust-dot"></span> 2 offres : Vision &amp; Twin</span>
+            <span class="hero__trust-item"><span class="hero__trust-dot"></span> Issu de la recherche ENSIBS / Lab-STICC</span>
+          </div>
+        </div>
+
+        <div class="hero__stage" aria-describedby="hero3dDesc">
+          <span id="hero3dDesc" class="sr-only">Modèle 3D interactif des lunettes de réalité mixte IMMERSIS flottant avec un hologramme d'usine visible dans la visière.</span>
+          <img src="assets/lunette-model.png" alt="Concept des lunettes panoramiques IMMERSIS" class="stage-poster" id="heroPoster" />
+          <div class="stage-canvas-host" id="heroCanvasHost"></div>
+          <div class="stage-hud-chip stage-hud-chip--tl">
+            <span class="pulse-dot"></span>
+            <span>IMMERSIS VISOR // CONCEPT 3D</span>
+          </div>
+          <div class="stage-hud-chip stage-hud-chip--br">Visuel 3D non contractuel</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S2 — LE PROBLÈME ==================== -->
+    <section class="section section--ice" id="probleme">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Réalité terrain</span>
+          <h2>Sur la ligne, l'erreur humaine coûte cher.</h2>
+          <p class="lead">
+            Entre tension sur les recrutements, pannes de premier niveau et exigences croissantes d'hygiène et de qualité, vos équipes terrain ont besoin d'un copilote simple et fiable.
+          </p>
+        </div>
+        <div class="problem-grid" id="problemGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== S3 — ANATOMIE : EXPLODED VIEW ==================== -->
+    <section class="anatomy-section" id="anatomie">
+      <div class="anatomy-pin" id="anatomyPin">
+        <div class="container">
+          <div class="anatomy-top">
+            <div>
+              <span class="overline">Anatomie · Vue éclatée 3D</span>
+              <h2>Conçues pour l'atelier. Pensées pour l'opérateur.</h2>
+              <p class="lead" style="margin-top:8px;font-size:0.98rem;">
+                Faites défiler pour décomposer les 9 ensembles des lunettes de réalité mixte IMMERSIS, ou utilisez le curseur ci-contre.
+              </p>
+            </div>
+            <div class="anatomy-controls">
+              <label for="anatomySlider">Éclatement</label>
+              <input type="range" id="anatomySlider" class="anatomy-slider" min="0" max="100" value="0" aria-label="Contrôler l'éclatement 3D des lunettes" />
+              <span class="anatomy-phase-badge" id="anatomyPhaseBadge">01 · Assemblé</span>
+            </div>
+          </div>
+
+          <div class="anatomy-stage" aria-describedby="anatomyDesc">
+            <span id="anatomyDesc" class="sr-only">Vue éclatée interactive des 9 composants des lunettes IMMERSIS : visière panoramique, capteurs de vision, signature LED, monture graphite, micro-écrans HUD, système optique, calcul embarqué, branches latérales et bandeau arrière réglable.</span>
+            <img src="assets/eclated-view.png" alt="Vue éclatée de référence des lunettes IMMERSIS" class="stage-poster" id="anatomyPoster" />
+            <div class="stage-canvas-host" id="anatomyCanvasHost"></div>
+            <svg class="anatomy-svg-overlay" id="anatomySvg" aria-hidden="true"></svg>
+            <div class="anatomy-labels-layer" id="anatomyLabels"></div>
+            <div class="stage-hud-chip stage-hud-chip--br">Visuel 3D non contractuel · 9 ensembles</div>
+          </div>
+
+          <div class="anatomy-parts-strip" id="anatomyPartsStrip" role="list" aria-label="Liste des composants"></div>
+          <p id="anatomyPartDetail" style="margin-top:12px;font-size:0.88rem;color:var(--c-text-muted);text-align:center;">
+            Cliquez sur un composant pour lire son rôle qualitatif.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S4 — EXPLORER : VIEWER 3D + 7 HOTSPOTS ==================== -->
+    <section class="section section--ice" id="explorer">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:28px;">
+          <span class="overline">Interactive 3D Product Viewer</span>
+          <h2>Explorez-les sous tous les angles.</h2>
+          <p class="lead">
+            Faites pivoter les lunettes, basculez entre <strong>Vision</strong> et <strong>Twin</strong>, et cliquez sur les 7 points d'intérêt pour inspecter chaque capacité.
+          </p>
+        </div>
+
+        <div class="explorer-toolbar">
+          <div class="mode-switch" role="group" aria-label="Choisir le mode d'offre affiché">
+            <button type="button" class="mode-switch__btn" data-mode="vision" aria-pressed="false">
+              <i data-lucide="eye" width="16" height="16"></i>
+              <span>IMMERSIS Vision</span>
+            </button>
+            <button type="button" class="mode-switch__btn is-active" data-mode="twin" aria-pressed="true">
+              <i data-lucide="cpu" width="16" height="16"></i>
+              <span>IMMERSIS Twin</span>
+            </button>
+          </div>
+
+          <div class="viewer-actions">
+            <button type="button" class="btn btn--secondary btn--sm" id="btnRotateLeft" aria-label="Tourner les lunettes vers la gauche">
+              <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btnRotateRight" aria-label="Tourner les lunettes vers la droite">
+              <i data-lucide="rotate-cw" width="16" height="16"></i>
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btnExplorerExplode" aria-pressed="false">
+              <i data-lucide="layers" width="16" height="16"></i>
+              <span>Vue éclatée</span>
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btnExplorerReset">
+              <i data-lucide="maximize-2" width="16" height="16"></i>
+              <span>Réinitialiser la vue</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="explorer-stage" id="explorerStage" aria-describedby="explorer3dDesc">
+          <span id="explorer3dDesc" class="sr-only">Visionneuse 3D interactive des lunettes IMMERSIS avec 7 hotspots accessibles au clavier.</span>
+          <img src="assets/lunette-model.png" alt="Modèle des lunettes IMMERSIS" class="stage-poster" id="explorerPoster" />
+          <div class="stage-canvas-host" id="explorerCanvasHost"></div>
+          <div class="hotspots-layer" id="hotspotsLayer"></div>
+
+          <!-- Panneau flottant Glassmorphism du hotspot sélectionné -->
+          <div class="hotspot-panel" id="hotspotPanel" role="dialog" aria-labelledby="hotspotPanelTitle" aria-hidden="true">
+            <div class="hotspot-panel__head">
+              <div>
+                <span class="badge badge--vision" id="hotspotPanelBadge">Vision · Twin</span>
+                <h3 id="hotspotPanelTitle" style="margin-top:8px;">Sélectionnez un point</h3>
+              </div>
+              <button type="button" class="hotspot-panel__close" id="hotspotPanelClose" aria-label="Fermer la fiche composant">
+                <i data-lucide="x" width="16" height="16"></i>
+              </button>
+            </div>
+            <p id="hotspotPanelText"></p>
+          </div>
+
+          <div class="viewer-hint-bar">
+            <span>Glisser : pivoter</span>
+            <span>·</span>
+            <span>Molette : zoomer</span>
+            <span>·</span>
+            <span>Double-clic : recentrer</span>
+            <span>·</span>
+            <span>Visuel 3D non contractuel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S5 — USAGES : 3 DÉMOS HUD ==================== -->
+    <section class="section" id="usages">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Simulation vision opérateur</span>
+          <h2>Ce que voient vos opérateurs.</h2>
+          <p class="lead">
+            Découvrez en direct l'affichage tête haute à travers la visière : détection de nettoyage, contrôle qualité et auto-maintenance adaptative.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Démonstrations des usages terrain">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-hud-tab="cleaning">
+            <i data-lucide="sparkles" width="17" height="17"></i>
+            <span>1. Nettoyage vérifié</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-hud-tab="quality">
+            <i data-lucide="scan-line" width="17" height="17"></i>
+            <span>2. Contrôle qualité</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-hud-tab="maintenance">
+            <i data-lucide="wrench" width="17" height="17"></i>
+            <span>3. Auto-maintenance</span>
+            <span class="badge badge--twin" style="padding:2px 8px;font-size:0.64rem;">Twin</span>
+          </button>
+        </div>
+
+        <div class="hud-layout">
+          <div class="visor-viewport">
+            <div class="visor-screen">
+              <div class="visor-hud-topbar">
+                <span>IMMERSIS HUD // VUE OPÉRATEUR</span>
+                <span id="hudMetric">COUVERTURE : 0 %</span>
+                <span id="hudStatus">SCAN EN COURS...</span>
+              </div>
+              <canvas id="hudCanvas" class="hud-canvas" aria-label="Simulation interactive de la vue dans la visière IMMERSIS"></canvas>
+              <div class="hud-controls-row">
+                <div id="cleanResetControls" style="display:inline-flex;align-items:center;gap:12px;">
+                  <span style="font-size:0.8rem;color:var(--c-text-muted);">Astuce : cliquez-glissez sur la surface inox pour simuler le passage du chiffon.</span>
+                  <button type="button" class="btn btn--secondary btn--sm" id="btnCleanReplay">Rejouer le scan</button>
+                </div>
+                <div id="maintLevelControls" class="level-pills" style="display:none;" role="group" aria-label="Niveau de compétence de l'agent">
+                  <button type="button" class="level-pill is-active" data-maint-level="debutant">Débutant</button>
+                  <button type="button" class="level-pill" data-maint-level="confirme">Confirmé</button>
+                  <button type="button" class="level-pill" data-maint-level="expert">Expert</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card hud-info-panel">
+            <div>
+              <span class="badge badge--vision" id="hudInfoBadge">Vision · Twin</span>
+              <h3 id="hudInfoTitle" style="margin-top:12px;font-size:1.35rem;"></h3>
+              <p id="hudInfoSummary" style="margin-top:10px;color:var(--c-text-muted);font-size:0.95rem;"></p>
+              <ul class="hud-benefits" id="hudInfoBenefits"></ul>
+            </div>
+
+            <div class="hud-history-box" id="hudHistoryBox" style="display:none;">
+              <strong>Historique des pannes (Jumeau Numérique)</strong>
+              Incident similaire déjà enregistré sur ce poste — cause validée : encrassement optique C-04. Procédure priorisée automatiquement.
+            </div>
+
+            <a href="#demo" class="btn btn--primary" style="width:100%;">
+              <span>Tester sur votre propre ligne</span>
+              <i data-lucide="arrow-right" width="18" height="18"></i>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S6 — OFFRES : VISION VS TWIN ==================== -->
+    <section class="section section--ice" id="offres">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="overline">Deux paliers évolutifs</span>
+          <h2>Deux niveaux. Une même exigence.</h2>
+          <p class="lead">
+            Le matériel est identique ; seule la suite logicielle évolue. Démarrez avec <strong>Vision</strong> et passez à <strong>Twin</strong> dès que vous souhaitez activer l'auto-maintenance guidée.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+          <!-- Offre 1 : Vision -->
+          <article class="glass-card offer-card offer-card--vision reveal">
+            <div class="offer-card__top">
+              <span class="badge badge--vision">Produit 1 · Sans jumeau numérique</span>
+            </div>
+            <h3 class="offer-card__title">IMMERSIS Vision</h3>
+            <p class="offer-card__promise">
+              « Zéro oubli de nettoyage, zéro défaut caché : le contrôle visuel intelligent prêt à l'emploi. »
+            </p>
+            <ul class="offer-features">
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> Détection de nettoyage par vision par ordinateur (« le chiffon est-il passé partout ? »)</li>
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> Contrôle qualité visuel en temps réel dans la visière</li>
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> Déploiement prêt à l'emploi, sans connexion machine lourde</li>
+              <li class="is-absent"><i data-lucide="minus" width="18" height="18" style="flex-shrink:0;"></i> Sans jumeau numérique ni auto-maintenance guidée</li>
+            </ul>
+            <div class="offer-target">
+              <strong>Pour qui :</strong> propreté industrielle, santé, laboratoires, et porte d'entrée rapide pour les PME agroalimentaires ou cosmétiques.
+            </div>
+            <a href="#demo" class="btn btn--secondary" data-prefill-offer="Vision">Demander une démo Vision</a>
+          </article>
+
+          <!-- Offre 2 : Twin -->
+          <article class="glass-card offer-card offer-card--twin reveal">
+            <div class="offer-card__top">
+              <span class="badge badge--twin">Produit 2 · Avec jumeau numérique</span>
+              <span class="badge badge--neutral">Recommandé industrie</span>
+            </div>
+            <h3 class="offer-card__title">IMMERSIS Twin</h3>
+            <p class="offer-card__promise">
+              « Le copilote d'auto-maintenance qui s'adapte aux compétences de chaque agent et apprend de l'historique des pannes. »
+            </p>
+            <ul class="offer-features">
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> <strong>Toutes les fonctions IMMERSIS Vision</strong> (nettoyage vérifié + contrôle qualité CV)</li>
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> Simulation &amp; auto-maintenance guidée directement dans les lunettes</li>
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> Infos et tests adaptés au <strong>niveau de compétence</strong> (débutant → expert)</li>
+              <li><i data-lucide="check" width="18" height="18" style="color:var(--c-success);flex-shrink:0;"></i> Enregistrement de l'<strong>historique des pannes</strong> pour accélérer les détections futures</li>
+            </ul>
+            <div class="offer-target">
+              <strong>Pour qui :</strong> PME et ETI agroalimentaires, pharmaceutiques, automobile et fonderie équipées de lignes cadencées.
+            </div>
+            <a href="#demo" class="btn btn--primary" data-prefill-offer="Twin">Demander une démo Twin</a>
+          </article>
+        </div>
+
+        <div class="compare-toggle-wrap">
+          <button type="button" class="btn btn--secondary btn--sm" id="btnToggleCompare" aria-expanded="false" aria-controls="compareTableWrap">
+            <span>Afficher le tableau comparatif complet</span>
+            <i data-lucide="chevron-down" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <div class="compare-table-wrap" id="compareTableWrap" hidden>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Fonctionnalité</th>
+                <th>IMMERSIS Vision</th>
+                <th>IMMERSIS Twin</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTableBody"></tbody>
+          </table>
+        </div>
+
+        <p class="quote-note">Tarification sur devis, adaptée au nombre de postes. Déploiement progressif sans engagement lourd.</p>
+      </div>
+    </section>
+
+    <!-- ==================== S7 — SECTEURS (PERSONAS CŒUR) ==================== -->
+    <section class="section" id="secteurs">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Secteurs &amp; Métiers</span>
+          <h2>Conçu pour vos contraintes.</h2>
+          <p class="lead">
+            Nos solutions répondent directement aux irritants quotidiens des équipes qualité, hygiène, production et maintenance en PME et ETI.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Secteurs industriels">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-sector-tab="agro">
+            <i data-lucide="shield-check" width="17" height="17"></i>
+            <span>Agroalimentaire &amp; Pharma</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sector-tab="auto">
+            <i data-lucide="cog" width="17" height="17"></i>
+            <span>Automobile &amp; Fonderie</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sector-tab="proprete">
+            <i data-lucide="flask-conical" width="17" height="17"></i>
+            <span>Propreté &amp; Laboratoires</span>
+          </button>
+        </div>
+
+        <div class="sector-panel">
+          <div class="sector-visual-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="mono" style="font-size:0.74rem;color:var(--c-steel-dark);">HOLOGRAMME POSTE // POINTS D'INTERVENTION</span>
+              <span class="badge badge--neutral" id="sectorNorms">Normes HACCP · BPF</span>
+            </div>
+            <canvas id="sectorCanvas" class="sector-canvas" aria-label="Schéma holographique de la ligne industrielle"></canvas>
+            <div>
+              <div class="sector-hotspots" id="sectorHotspotsBar"></div>
+              <div class="sector-hotspot-detail" id="sectorHotspotDetail"></div>
+            </div>
+          </div>
+
+          <div class="sector-columns">
+            <div class="glass-card sector-col sector-col--pains">
+              <h4>Vos défis terrain</h4>
+              <ul class="sector-list" id="sectorPains"></ul>
+            </div>
+            <div class="glass-card sector-col sector-col--gains">
+              <h4>Avec IMMERSIS</h4>
+              <ul class="sector-list" id="sectorGains"></ul>
+            </div>
+            <div class="glass-card sector-meta">
+              <div>
+                <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--c-text-muted);">Interlocuteur clé</div>
+                <strong id="sectorPersona" style="font-size:0.95rem;color:var(--c-slate);"></strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <span class="badge badge--vision" id="sectorRecommended"></span>
+                <a href="#demo" class="btn btn--primary btn--sm">Lancer un pilote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S8 — POURQUOI IMMERSIS & RECHERCHE CIGI ==================== -->
+    <section class="section section--ice" id="pourquoi">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Différenciation &amp; Crédibilité</span>
+          <h2>Pragmatique, humain et appuyé sur la recherche.</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-card__icon"><i data-lucide="user-check" width="22" height="22"></i></div>
+            <h3>Adaptatif à l'humain</h3>
+            <p>L'affichage dans la visière s'ajuste au niveau de compétence de l'agent, du débutant jusqu'à l'expert.</p>
+          </article>
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-card__icon"><i data-lucide="boxes" width="22" height="22"></i></div>
+            <h3>Pratique 3-en-1</h3>
+            <p>Réunit sur un seul outil terrain l'auto-maintenance guidée, la preuve de nettoyage et le contrôle qualité.</p>
+          </article>
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-card__icon"><i data-lucide="history" width="22" height="22"></i></div>
+            <h3>Apprenant</h3>
+            <p>L'historique des pannes enregistré dans le jumeau numérique accélère chaque diagnostic ultérieur.</p>
+          </article>
+          <article class="glass-card pillar-card reveal">
+            <div class="pillar-card__icon"><i data-lucide="trending-up" width="22" height="22"></i></div>
+            <h3>Pragmatique &amp; évolutif</h3>
+            <p>Deux paliers accessibles aux PME/ETI, sans surcoût de maintenance prédictive ni intégration lourde.</p>
+          </article>
+        </div>
+
+        <div class="why-split">
+          <div class="glass-card alt-card reveal">
+            <span class="overline">Face aux alternatives</span>
+            <h3>Pourquoi pas les solutions classiques ?</h3>
+            <div class="alt-list">
+              <div class="alt-row">
+                <div class="alt-row__old"><strong>Check-lists papier &amp; inspections manuelles</strong><br />Oublis humains, aucune preuve visuelle objective.</div>
+                <div class="alt-row__new">→ IMMERSIS : preuve visuelle traçable de 100 % des surfaces.</div>
+              </div>
+              <div class="alt-row">
+                <div class="alt-row__old"><strong>Caméras fixes de vision industrielle</strong><br />Rigides, incapables de vérifier un nettoyage manuel.</div>
+                <div class="alt-row__new">→ IMMERSIS : mobile, suit l'opérateur sur toute la ligne.</div>
+              </div>
+              <div class="alt-row">
+                <div class="alt-row__old"><strong>Suites jumeau numérique grands comptes</strong><br />Coûteuses, longues à intégrer, surdimensionnées.</div>
+                <div class="alt-row__new">→ IMMERSIS : déploiement léger, calibré PME / ETI.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card research-card reveal">
+            <span class="overline">Issu de la recherche · ENSIBS / Lab-STICC</span>
+            <h3>Un périmètre assumé : Niveaux 2 &amp; 3 CIGI</h3>
+            <p style="font-size:0.9rem;color:var(--c-text-muted);margin-top:8px;">
+              Inspiré des travaux <strong>CIGI QUALITA MOSIM 2025</strong> (projet JUPITER, ENSIBS), IMMERSIS se concentre volontairement sur les deux niveaux à impact immédiat pour les équipes terrain, sans promettre de maintenance prédictive à ce jour.
+            </p>
+            <div class="cigi-levels" id="cigiLevelsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S9 — DÉPLOIEMENT (FRISE SVG SCROLL-DRIVEN) ==================== -->
+    <section class="section" id="deploiement">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="overline">Méthode d'intégration</span>
+          <h2>Opérationnel sans chantier informatique.</h2>
+          <p class="lead">
+            Un parcours progressif pensé pour valider la valeur sur le terrain dès les premières étapes.
+          </p>
+        </div>
+
+        <div class="timeline-wrap">
+          <svg class="timeline-svg" viewBox="0 0 1000 6" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="3" x2="1000" y2="3" stroke="#DCE5ED" stroke-width="3" />
+            <line id="timelineProgressLine" x1="0" y1="3" x2="1000" y2="3" stroke="#668BAA" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <div class="timeline-grid" id="deploymentGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== S10 — FAQ ==================== -->
+    <section class="section section--ice" id="faq">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="overline">Questions fréquentes</span>
+          <h2>Tout ce que vos équipes demandent.</h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== S11 — DEMANDER UNE DÉMO ==================== -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">Passer à l'action</span>
+          <h2>Voyez IMMERSIS sur votre ligne.</h2>
+          <p class="lead">
+            Planifiez une démonstration ciblée ou discutez d'un pilote sur une ligne représentative de votre site.
+          </p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="glass-card demo-form-card">
+            <form id="demoForm" novalidate>
+              <!-- Champ honeypot anti-spam -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website_hp">Ne pas remplir</label>
+                <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="prenomNom">Prénom, Nom *</label>
+                  <input type="text" id="prenomNom" name="prenomNom" placeholder="Ex. Camille Martin" required />
+                  <span class="field-error" id="err-prenomNom"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="emailPro">E-mail professionnel *</label>
+                  <input type="email" id="emailPro" name="emailPro" placeholder="c.martin@votre-usine.fr" required />
+                  <span class="field-error" id="err-emailPro"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="entreprise">Entreprise *</label>
+                  <input type="text" id="entreprise" name="entreprise" placeholder="Nom de votre site ou société" required />
+                  <span class="field-error" id="err-entreprise"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="fonction">Fonction *</label>
+                  <select id="fonction" name="fonction" required>
+                    <option value="">Sélectionner...</option>
+                    <option value="Direction d'usine">Direction d'usine</option>
+                    <option value="Qualité / Hygiène">Qualité / Hygiène</option>
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="Production">Production</option>
+                    <option value="Autre">Autre</option>
+                  </select>
+                  <span class="field-error" id="err-fonction"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="secteur">Secteur *</label>
+                  <select id="secteur" name="secteur" required>
+                    <option value="">Sélectionner...</option>
+                    <option value="Agroalimentaire">Agroalimentaire</option>
+                    <option value="Pharmaceutique">Pharmaceutique</option>
+                    <option value="Automobile">Automobile</option>
+                    <option value="Fonderie">Fonderie</option>
+                    <option value="Propreté / Laboratoire">Propreté / Laboratoire</option>
+                    <option value="Autre">Autre</option>
+                  </select>
+                  <span class="field-error" id="err-secteur"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="taille">Taille de l'entreprise</label>
+                  <select id="taille" name="taille">
+                    <option value="">Non précisé</option>
+                    <option value="< 50">&lt; 50 salariés</option>
+                    <option value="50-250">50 – 250 salariés</option>
+                    <option value="250-500">250 – 500 salariés</option>
+                    <option value="> 500">&gt; 500 salariés</option>
+                  </select>
+                </div>
+
+                <fieldset class="form-fieldset">
+                  <legend>Offre d'intérêt *</legend>
+                  <div class="choice-group">
+                    <label class="choice-chip"><input type="radio" name="offre" value="Vision" /> IMMERSIS Vision</label>
+                    <label class="choice-chip"><input type="radio" name="offre" value="Twin" checked /> IMMERSIS Twin</label>
+                    <label class="choice-chip"><input type="radio" name="offre" value="Indecis" /> Je ne sais pas encore</label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                  <legend>Besoin principal</legend>
+                  <div class="choice-group">
+                    <label class="choice-chip"><input type="checkbox" name="besoin" value="Nettoyage" /> Nettoyage vérifié</label>
+                    <label class="choice-chip"><input type="checkbox" name="besoin" value="Qualité" /> Contrôle qualité</label>
+                    <label class="choice-chip"><input type="checkbox" name="besoin" value="Maintenance" /> Auto-maintenance</label>
+                  </div>
+                </fieldset>
+
+                <div class="form-field form-field--full">
+                  <label for="message">Message (ligne concernée, contexte, disponibilités)</label>
+                  <textarea id="message" name="message" rows="3" placeholder="Décrivez brièvement votre besoin ou la ligne envisagée pour un pilote..."></textarea>
+                </div>
+
+                <div class="consent-row">
+                  <input type="checkbox" id="rgpdConsent" name="rgpdConsent" required />
+                  <label for="rgpdConsent">
+                    J'accepte que mes coordonnées soient utilisées par IMMERSIS uniquement pour me recontacter dans le cadre de ma demande de démonstration, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. *
+                  </label>
+                </div>
+                <span class="field-error form-field--full" id="err-rgpdConsent"></span>
+
+                <div class="form-field--full">
+                  <button type="submit" class="btn btn--primary" style="width:100%;">
+                    <span>Envoyer ma demande de démo</span>
+                    <i data-lucide="send" width="18" height="18"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="form-success" id="formSuccess" tabindex="-1" role="status">
+              <i data-lucide="check-circle-2" width="42" height="42" style="color:var(--c-success);margin:0 auto 12px;"></i>
+              <h3>Demande bien enregistrée</h3>
+              <p style="margin-top:8px;color:var(--c-text-muted);">
+                Merci pour votre intérêt pour IMMERSIS. Notre équipe revient vers vous sous 48 h ouvrées pour planifier votre démonstration.
+              </p>
+              <button type="button" class="btn btn--secondary btn--sm" id="btnFormAgain" style="margin-top:18px;">Envoyer une autre demande</button>
+            </div>
+          </div>
+
+          <aside class="glass-card demo-side-card">
+            <div>
+              <span class="overline">Pilote sur mesure</span>
+              <h3>Une démonstration concrète sur votre cas d'usage</h3>
+              <p style="font-size:0.92rem;color:var(--c-text-muted);margin-top:10px;">
+                Nous préparons la session autour de vos priorités : contrôle nettoyage sur surface inox, inspection qualité par vision ou simulation d'auto-maintenance sur un poste clé.
+              </p>
+            </div>
+            <div class="demo-mini-stage" aria-hidden="true">
+              <img src="assets/lunette-model.png" alt="" class="stage-poster" id="demoMiniPoster" />
+              <div class="stage-canvas-host" id="demoMiniHost"></div>
+            </div>
+            <div style="font-size:0.82rem;color:var(--c-text-muted);display:flex;flex-direction:column;gap:6px;">
+              <span>• Aucun déploiement informatique requis pour la démo</span>
+              <span>• Devis transparent adapté au nombre de postes</span>
+              <span>• Visuels 3D de concept non contractuels</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PIED DE PAGE ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#hero" class="brand">
+            <img src="assets/logo.png" alt="Logo IMMERSIS" class="brand__logo" width="40" height="40" />
+            <span class="brand__text">
+              <span class="brand__name">IMMERSIS</span>
+              <span class="brand__sub">Solutions digitales pour l'industrie</span>
+            </span>
+          </a>
+          <p style="margin-top:16px;font-size:0.88rem;color:rgba(255,255,255,0.68);max-width:36ch;">
+            Assistant terrain par lunettes VR, vision par ordinateur et jumeau numérique adaptatif pour les PME et ETI industrielles.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#anatomie">Anatomie 3D</a></li>
+            <li><a href="#explorer">Explorer les lunettes</a></li>
+            <li><a href="#usages">Usages terrain</a></li>
+            <li><a href="#offres">Vision &amp; Twin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Entreprise</h4>
+          <ul>
+            <li><a href="#secteurs">Secteurs</a></li>
+            <li><a href="#pourquoi">Recherche ENSIBS</a></li>
+            <li><a href="#deploiement">Déploiement</a></li>
+            <li><a href="#demo">Demander une démo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact &amp; Légal</h4>
+          <ul>
+            <li><a href="mailto:contact@immersis-industrie.fr">contact@immersis-industrie.fr</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="confidentialite.html">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 IMMERSIS — Projet issu de travaux de recherche ENSIBS / Lab-STICC (CIGI 2025).</span>
+        <span>Visuels 3D non contractuels.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Librairies CDN (GSAP, ScrollTrigger, Lenis, Lucide) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
